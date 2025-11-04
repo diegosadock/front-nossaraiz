@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+/* Nossa Raiz – tema global */
+:root{
+	--brand-green: #1f7a38; /* ajuste conforme a identidade */
+	--brand-yellow: #f0a500;
+	--bg: #fffef8;
+	--text: #1b1b1b;
+}
+
+html, body { height: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+
+a { color: var(--brand-green); }
+h1,h2,h3 { line-height: 1.2; margin: .2rem 0 .5rem; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }

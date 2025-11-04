@@ -1,27 +1,60 @@
-# NossaraizFront
+# Nossa Raiz • Projeto Social – Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.15.
+Angular 17 + SSR básico. MVP com páginas: Início, Blog, Fórum (simples), Loja solidária (carrinho via WhatsApp), Arrecadações (progresso mensal), Sobre e Contato.
 
-## Development server
+## Como rodar
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+1) Instalar deps (uma vez):
 
-## Code scaffolding
+```cmd
+npm install
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+2) Rodar o servidor dev:
 
-## Build
+```cmd
+npm start
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Abra http://localhost:4200.
 
-## Running unit tests
+## Estrutura
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- `src/app/layout/layout.component.ts`: Header, navegação, rodapé e `<router-outlet>`.
+- `src/app/pages/*`: Páginas (home, blog, fórum, loja/carrinho, estoque, sobre, contato).
+- `src/styles.css`: Variáveis e tema (verde/amarelo).
 
-## Running end-to-end tests
+Coloque a logo em `src/assets/logo.png` (o header já referencia esse caminho).
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Loja solidária (MVP)
 
-## Further help
+- Produtos mockados em `store.page.ts`.
+- Carrinho usa localStorage (com guarda para SSR) e link do WhatsApp. Ajuste o número em `cart.page.ts` na função `whatsappUrl()`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Arrecadações
+
+- `inventory.page.ts` mostra metas do mês e permite registrar contribuições. Persistência local via localStorage.
+
+## Próximos passos sugeridos
+
+- CMS leve para Blog (Notion, Google Sheets + API, ou Strapi/Directus no futuro).
+- Fórum: autenticação simples (e-mail/Google) e threads persistidos (Firebase/Firestore é uma boa). Notificações por e-mail/WhatsApp para menções.
+- Loja: catálogo de produtos vindo de planilha ou CMS, checkout transparente via Mercado Pago/PagBank/Stripe, e cálculo de frete. Pix com QR Code para doações avulsas.
+- Arrecadações: página por mês com histórico, exportar para planilha, QR Code por item/meta, integração com app atual quando possível.
+- Acessibilidade e SEO: open graph, sitemap, meta por rota (já usamos `title` nas rotas), imagens otimizadas.
+
+## Build e SSR
+
+```cmd
+npm run build
+```
+
+Gera browser + server bundle com prerender. Para servir SSR:
+
+```cmd
+npm run serve:ssr:nossaraiz-front
+```
+
+## Contato
+
+Sugestões/ajustes: abrir issues ou falar no grupo de voluntários.
